@@ -1,6 +1,6 @@
 'use client';
 
-import { animate } from 'framer-motion';
+import type { CSSProperties } from 'react';
 import { useEffect, useRef } from 'react';
 
 export interface SpotlightItem {
@@ -21,8 +21,7 @@ function cn(...classes: Array<string | undefined | false>) {
 
 export default function SpotlightNavbar({ items, activeValue, onChange, className }: SpotlightNavbarProps) {
   const navRef = useRef<HTMLDivElement>(null);
-  const spotlightX = useRef(0);
-  const ambienceX = useRef(0);
+  const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const activeIndex = Math.max(
     0,
@@ -30,111 +29,101 @@ export default function SpotlightNavbar({ items, activeValue, onChange, classNam
   );
 
   useEffect(() => {
-    if (!navRef.current) return;
     const nav = navRef.current;
+    const activeItem = itemRefs.current[activeIndex];
 
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = nav.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      spotlightX.current = x;
-      nav.style.setProperty('--spotlight-x', `${x}px`);
-      nav.style.setProperty('--spotlight-opacity', '1');
-    };
+    if (!nav || !activeItem) return;
 
-    const handleMouseLeave = () => {
-      nav.style.setProperty('--spotlight-opacity', '0');
-      const activeItem = nav.querySelector(`[data-index="${activeIndex}"]`);
-      if (!activeItem) return;
-
+    const update = () => {
       const navRect = nav.getBoundingClientRect();
       const itemRect = activeItem.getBoundingClientRect();
-      const targetX = itemRect.left - navRect.left + itemRect.width / 2;
 
-      animate(spotlightX.current, targetX, {
-        type: 'spring',
-        stiffness: 220,
-        damping: 24,
-        onUpdate: (v) => {
-          spotlightX.current = v;
-          nav.style.setProperty('--spotlight-x', `${v}px`);
-        }
-      });
+      const left = itemRect.left - navRect.left + nav.scrollLeft;
+      const center = left + itemRect.width / 2;
+
+      nav.style.setProperty('--active-left', `${left}px`);
+      nav.style.setProperty('--active-width', `${itemRect.width}px`);
+      nav.style.setProperty('--spotlight-x', `${center}px`);
     };
 
-    nav.addEventListener('mousemove', handleMouseMove);
-    nav.addEventListener('mouseleave', handleMouseLeave);
+    const smoothBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+    activeItem.scrollIntoView({
+      inline: 'center',
+      block: 'nearest',
+      behavior: smoothBehavior
+    });
+
+    update();
+
+    const handleResize = () => update();
+    const handleScroll = () => update();
+
+    window.addEventListener('resize', handleResize);
+    nav.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {
-      nav.removeEventListener('mousemove', handleMouseMove);
-      nav.removeEventListener('mouseleave', handleMouseLeave);
+      window.removeEventListener('resize', handleResize);
+      nav.removeEventListener('scroll', handleScroll);
     };
-  }, [activeIndex]);
-
-  useEffect(() => {
-    if (!navRef.current) return;
-    const nav = navRef.current;
-    const activeItem = nav.querySelector(`[data-index="${activeIndex}"]`);
-    if (!activeItem) return;
-
-    const navRect = nav.getBoundingClientRect();
-    const itemRect = activeItem.getBoundingClientRect();
-    const targetX = itemRect.left - navRect.left + itemRect.width / 2;
-
-    animate(ambienceX.current, targetX, {
-      type: 'spring',
-      stiffness: 220,
-      damping: 24,
-      onUpdate: (v) => {
-        ambienceX.current = v;
-        nav.style.setProperty('--ambience-x', `${v}px`);
-        if (!spotlightX.current) {
-          nav.style.setProperty('--spotlight-x', `${v}px`);
-        }
-      }
-    });
   }, [activeIndex]);
 
   return (
     <div className={cn('relative', className)}>
       <div
         ref={navRef}
-        className="relative inline-flex h-11 w-full overflow-x-auto rounded-full border border-white/15 bg-white/5 px-1.5 backdrop-blur-sm no-scrollbar"
-        style={{
-          ['--spotlight-x' as string]: '50%',
-          ['--ambience-x' as string]: '50%',
-          ['--spotlight-opacity' as string]: '0'
-        }}
+        className="relative flex h-11 w-full overflow-x-auto rounded-full border border-white/15 bg-white/5 px-1.5 backdrop-blur-sm no-scrollbar"
+        style={
+          {
+            ['--active-left' as string]: '0px',
+            ['--active-width' as string]: '0px',
+            ['--spotlight-x' as string]: '50%'
+          } as CSSProperties
+        }
       >
         <div
           className="pointer-events-none absolute inset-0 rounded-full"
           style={{
-            opacity: 'var(--spotlight-opacity)',
             background:
-              'radial-gradient(140px circle at var(--spotlight-x) 100%, rgba(239,68,68,0.2) 0%, transparent 55%)',
-            transition: 'opacity 220ms ease'
+              'radial-gradient(90px circle at var(--spotlight-x) 100%, rgba(239,68,68,0.2), transparent 60%)'
           }}
         />
 
         <div
-          className="pointer-events-none absolute bottom-0 left-0 h-[2px] w-full"
+          className="pointer-events-none absolute bottom-0 h-[2px] rounded-full transition-all duration-300"
           style={{
+            left: 'var(--active-left)',
+            width: 'var(--active-width)',
             background:
-              'radial-gradient(80px circle at var(--ambience-x) 0%, rgba(239,68,68,0.95) 0%, transparent 100%)'
+              'linear-gradient(90deg, rgba(239,68,68,0.7), rgba(239,68,68,1), rgba(239,68,68,0.7))',
+            boxShadow: '0 0 10px rgba(239,68,68,0.4)'
           }}
         />
 
-        <ul className="relative z-10 flex w-max min-w-full items-center">
+        <ul className="relative z-10 flex min-w-full items-center gap-1">
           {items.map((item, index) => {
             const isActive = activeValue === item.value;
+
             return (
-              <li key={item.value} className="flex-1 sm:flex-1">
+              <li key={item.value} className="shrink-0">
                 <button
-                  type="button"
-                  data-index={index}
-                  onClick={() => onChange(item.value)}
+                  ref={(el) => {
+                    itemRefs.current[index] = el;
+                  }}
+                  onClick={(e) => {
+                    const smoothBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                      ? 'auto'
+                      : 'smooth';
+                    e.currentTarget.scrollIntoView({
+                      inline: 'center',
+                      block: 'nearest',
+                      behavior: smoothBehavior
+                    });
+                    onChange(item.value);
+                  }}
                   className={cn(
-                    'w-full whitespace-nowrap rounded-full px-3 py-2 text-xs font-semibold transition sm:text-sm',
-                    isActive ? 'text-cloud' : 'text-cloud/65 hover:text-cloud'
+                    'inline-flex h-8 min-w-[72px] items-center justify-center whitespace-nowrap rounded-full px-3 text-xs font-semibold transition-all sm:text-sm',
+                    isActive ? 'text-white' : 'text-white/60 hover:text-white'
                   )}
                 >
                   {item.label}

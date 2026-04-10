@@ -26,7 +26,7 @@ export default function EventPage({ params }: EventPageProps) {
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-7xl px-4 py-8 md:px-8 md:py-10">
-      <BackToEventsButton className="mb-4" />
+      <BackToEventsButton className="-mt-1 mb-4" />
 
       <section className="mb-6 text-white">
         <div className="flex flex-wrap items-center gap-2">

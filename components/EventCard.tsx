@@ -32,6 +32,7 @@ export default function EventCard({
 
   const handleShare = async (e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
+    e.stopPropagation();
     try {
       const eventUrl = `${window.location.origin}/event/${event.id}`;
       if (typeof navigator !== 'undefined' && navigator.share) {
@@ -102,6 +103,7 @@ export default function EventCard({
         type="button"
         onClick={(e) => {
           e.preventDefault();
+          e.stopPropagation();
           const next = !watchLater;
           onToggleWatchLater(event.id);
           if (next) triggerConfetti();
@@ -153,6 +155,7 @@ export default function EventCard({
               }`}
               onClick={(e) => {
                 e.preventDefault();
+                e.stopPropagation();
                 const next = !liked;
                 onToggleLike(event.id);
                 if (next) triggerHearts();

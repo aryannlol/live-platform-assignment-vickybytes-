@@ -63,6 +63,7 @@ export default function ChatBox() {
   const [messages, setMessages] = useState<ChatMessage[]>(starterMessages);
   const [reactionBursts, setReactionBursts] = useState<Array<{ id: number; emoji: string; left: number }>>([]);
   const [typingUsers, setTypingUsers] = useState<string[]>([]);
+  const [showScrollToBottom, setShowScrollToBottom] = useState(false);
   const messageListRef = useRef<HTMLDivElement | null>(null);
 
   const totalMessages = useMemo(() => messages.length, [messages]);
@@ -104,7 +105,32 @@ export default function ChatBox() {
     if (isNearBottom) {
       listEl.scrollTo({ top: listEl.scrollHeight, behavior: 'smooth' });
     }
+
+    setShowScrollToBottom(!isNearBottom);
   }, [messages]);
+
+  useEffect(() => {
+    const listEl = messageListRef.current;
+    if (!listEl) return;
+
+    const handleScroll = () => {
+      const distanceFromBottom = listEl.scrollHeight - listEl.scrollTop - listEl.clientHeight;
+      setShowScrollToBottom(distanceFromBottom > 120);
+    };
+
+    listEl.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    return () => {
+      listEl.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+  const scrollToLatest = () => {
+    const listEl = messageListRef.current;
+    if (!listEl) return;
+    listEl.scrollTo({ top: listEl.scrollHeight, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     let typingTimer: number | undefined;
@@ -141,7 +167,7 @@ export default function ChatBox() {
   }, []);
 
   return (
-    <aside className="glass relative flex h-[420px] flex-col rounded-2xl border border-white/10 shadow-[0_14px_34px_rgba(0,0,0,0.35)]">
+    <aside className="glass relative flex h-[420px] flex-col rounded-2xl border border-white/10 shadow-[0_14px_34px_rgba(0,0,0,0.35)] lg:h-[480px] xl:h-[520px]">
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
         <h2 className="font-heading text-lg font-semibold text-cloud">Live Chat</h2>
         <span className="text-xs font-medium text-cloud/60">{totalMessages} messages</span>
@@ -186,8 +212,20 @@ export default function ChatBox() {
         ))}
       </div>
 
+      {showScrollToBottom ? (
+        <button
+          type="button"
+          onClick={scrollToLatest}
+          className="absolute bottom-[156px] right-4 z-20 inline-flex items-center gap-1.5 rounded-full border border-seafoam/40 bg-midnight/85 px-3 py-1.5 text-xs font-semibold text-seafoam shadow-[0_10px_20px_rgba(0,0,0,0.35)] backdrop-blur-sm transition hover:border-seafoam/70 hover:text-cloud"
+          aria-label="Jump to latest messages"
+        >
+          Latest
+          <DownArrowIcon />
+        </button>
+      ) : null}
+
       {reactionBursts.length ? (
-        <div className="pointer-events-none absolute inset-x-0 bottom-16 h-24">
+        <div className="pointer-events-none absolute inset-x-0 bottom-[102px] z-10 h-24">
           {reactionBursts.map((burst) => (
             <span
               key={burst.id}
@@ -200,17 +238,19 @@ export default function ChatBox() {
         </div>
       ) : null}
 
-      {typingUsers.length ? (
-        <div className="pointer-events-none absolute bottom-[52px] left-4 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] text-cloud/75 backdrop-blur-sm">
-          <span className="font-medium text-cloud/85">{typingUsers[0]}</span>
-          <span>{typingUsers.length > 1 ? ' and others are typing' : ' is typing'}</span>
-          <span className="ml-1 inline-flex gap-0.5 align-middle">
-            <span className="h-1 w-1 animate-pulse rounded-full bg-cloud/70 [animation-delay:0ms]" />
-            <span className="h-1 w-1 animate-pulse rounded-full bg-cloud/70 [animation-delay:150ms]" />
-            <span className="h-1 w-1 animate-pulse rounded-full bg-cloud/70 [animation-delay:300ms]" />
-          </span>
-        </div>
-      ) : null}
+      <div className="min-h-8 px-4 py-1">
+        {typingUsers.length ? (
+          <div className="pointer-events-none inline-flex max-w-full items-center rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] text-cloud/75 backdrop-blur-sm">
+            <span className="truncate font-medium text-cloud/85">{typingUsers[0]}</span>
+            <span className="ml-1">{typingUsers.length > 1 ? 'and others are typing' : 'is typing'}</span>
+            <span className="ml-1 inline-flex gap-0.5 align-middle">
+              <span className="h-1 w-1 animate-pulse rounded-full bg-cloud/70 [animation-delay:0ms]" />
+              <span className="h-1 w-1 animate-pulse rounded-full bg-cloud/70 [animation-delay:150ms]" />
+              <span className="h-1 w-1 animate-pulse rounded-full bg-cloud/70 [animation-delay:300ms]" />
+            </span>
+          </div>
+        ) : null}
+      </div>
 
       <form onSubmit={handleSend} className="border-t border-white/10 p-3">
         <div className="mb-2 flex flex-wrap gap-1.5">
@@ -256,6 +296,14 @@ function SendIcon() {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5" aria-hidden="true">
       <path d="M22 2 11 13" />
       <path d="M22 2 15 22l-4-9-9-4Z" />
+    </svg>
+  );
+}
+
+function DownArrowIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5" aria-hidden="true">
+      <path d="m6 9 6 6 6-6" />
     </svg>
   );
 }
