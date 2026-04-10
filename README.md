@@ -55,7 +55,7 @@ npm run start
 
 ### 1) Publish this project to GitHub
 
-Run these commands from the project root:
+If you are starting from scratch, run these commands from the project root:
 
 ```bash
 git init
@@ -66,8 +66,23 @@ git remote add origin https://github.com/<your-username>/<your-repo>.git
 git push -u origin main
 ```
 
+If git is already initialized locally, only run:
+
+```bash
+git branch -M main
+git remote add origin https://github.com/<your-username>/<your-repo>.git
+git push -u origin main
+```
+
 This project includes CI at `.github/workflows/ci.yml`.
 On every push and pull request, GitHub Actions will run lint and build checks.
+
+Useful checks before pushing:
+
+```bash
+npm run lint
+npm run build
+```
 
 ### 2) Deploy to production from GitHub (Vercel)
 
