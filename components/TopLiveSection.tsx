@@ -164,11 +164,11 @@ export default function TopLiveSection({ items, watchLaterIds, onToggleWatchLate
         </div>
       </article>
 
-      <aside className="border-white/12 flex min-w-0 h-[360px] flex-col rounded-[24px] border bg-[#121212]/75 p-3 sm:h-[400px] sm:p-4 lg:h-[420px] lg:rounded-[28px] lg:p-5">
-        <p className="mb-2.5 shrink-0 text-center font-heading text-[25px] leading-[0.98] tracking-[0.01em] text-cloud sm:text-[24px] lg:text-[27px]">
+      <aside className="border-white/12 flex min-w-0 flex-col rounded-[24px] border bg-[#121212]/75 p-5 pb-8 sm:p-6 lg:rounded-[28px]">
+        <p className="mb-5 shrink-0 text-center font-heading text-[24px] leading-tight tracking-[0.01em] text-cloud lg:text-[27px]">
           Events Happening Right Now
         </p>
-        <div className="no-scrollbar min-h-0 flex-1 space-y-2.5 overflow-x-hidden overflow-y-auto pr-0.5">
+        <div className="space-y-3">
           {sideItems.map(({ event, status }, index) => {
             const isFeatured = index === 0;
             const isLive = status.mode === 'live';
@@ -177,17 +177,17 @@ export default function TopLiveSection({ items, watchLaterIds, onToggleWatchLate
                 key={event.id}
                 href={`/event/${event.id}`}
                 onClick={() => setPendingNavId(event.id)}
-                className={`block w-full rounded-2xl border px-2.5 py-2.5 text-left sm:px-3 ${
+                className={`block w-full rounded-2xl border px-3 py-3 text-left transition-all hover:bg-white/10 ${
                   isFeatured
-                    ? 'border-l-[3px] border-seafoam/70 border-l-seafoam bg-seafoam/10'
+                    ? 'border-l-[4px] border-seafoam/70 border-l-seafoam bg-seafoam/10'
                     : 'border-white/15 bg-white/5'
                 }`}
               >
-                <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                <div className="flex min-w-0 items-center gap-3">
                   <img
                     src={event.image}
                     alt={event.title}
-                    className="h-11 w-16 shrink-0 rounded-lg border border-white/15 object-cover"
+                    className="h-12 w-[72px] shrink-0 rounded-lg border border-white/15 object-cover"
                     loading="lazy"
                   />
                   <div className="min-w-0 flex-1">
@@ -195,7 +195,7 @@ export default function TopLiveSection({ items, watchLaterIds, onToggleWatchLate
                       {isLive ? <span className="inline-flex h-2 w-2 rounded-full bg-seafoam" /> : null}
                       {pendingNavId === event.id ? 'OPENING' : status.label}
                     </p>
-                    <h2 className="truncate font-body text-sm font-semibold leading-tight text-cloud sm:text-[15px] md:text-base">
+                    <h2 className="truncate font-body text-sm font-semibold leading-tight text-cloud sm:text-[15px]">
                       {event.title}
                     </h2>
                     <p className="mt-0.5 font-body text-[11px] text-cloud/70">{status.detail}</p>
@@ -207,7 +207,7 @@ export default function TopLiveSection({ items, watchLaterIds, onToggleWatchLate
                       e.stopPropagation();
                       toggleWatchLater(event.id);
                     }}
-                    className={`relative z-10 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xs ${
+                    className={`relative z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${
                       watchLaterIds.includes(event.id)
                         ? 'border-seafoam bg-seafoam text-cloud'
                         : 'border-white/20 bg-white/10 text-cloud/90'
@@ -248,10 +248,10 @@ export default function TopLiveSection({ items, watchLaterIds, onToggleWatchLate
             );
           })}
         </div>
-        <div className="shrink-0 pt-2">
+        <div className="mt-8 flex justify-start pl-1">
           <Link
             href="#all-events"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-cloud/85 underline underline-offset-4"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-cloud/85 underline underline-offset-4 hover:text-white"
           >
             See all events
             <ArrowIcon />

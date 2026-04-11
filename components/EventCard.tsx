@@ -94,13 +94,14 @@ export default function EventCard({
           alt={event.title}
           fill
           sizes="(min-width: 768px) 285px, (min-width: 640px) 255px, 210px"
-          className="rounded-[28px] object-cover brightness-[0.88] contrast-[1.08] saturate-[1.06] transition duration-700 group-hover:scale-105"
+          className="rounded-[28px] object-cover brightness-[0.72] contrast-[1.04] saturate-[1.02] transition duration-700 group-hover:scale-105"
         />
       </div>
       <div className="pointer-events-none absolute inset-0 rounded-[28px] ring-1 ring-white/10" />
-      <div className="bg-black/28 group-hover:bg-black/38 absolute inset-0 backdrop-blur-[1px] transition duration-300" />
+      <div className="absolute inset-0 rounded-[28px] bg-gradient-to-b from-black/30 via-black/45 to-black/80" />
+      <div className="pointer-events-none absolute inset-0 rounded-[28px] backdrop-blur-[1.5px]" />
 
-      <div className="absolute left-4 top-4 rounded-2xl border border-white/20 bg-midnight/55 px-3 py-2 text-center text-cloud backdrop-blur-md">
+      <div className="absolute left-4 top-4 rounded-2xl border border-white/25 bg-white/10 px-3 py-2 text-center text-cloud shadow-[0_0_18px_rgba(0,0,0,0.35)] backdrop-blur-md">
         <p className="text-[26px] font-bold leading-none">{event.date.split(' ')[1].replace(',', '')}</p>
         <p className="text-xs font-medium text-cloud/85">{event.date.split(' ')[0].slice(0, 3)}</p>
       </div>
@@ -125,35 +126,32 @@ export default function EventCard({
 
       <div className="absolute inset-x-0 bottom-0 p-5 text-cloud">
         <h3
-          className={`title-shadow font-body font-semibold leading-[1.04] tracking-[0.01em] ${
-            featured ? 'text-[34px]' : 'text-[26px]'
+          className={`title-shadow font-body font-bold leading-[1.02] tracking-[0.005em] ${
+            featured ? 'text-[36px]' : 'text-[22px] sm:text-[26px]'
           }`}
         >
           {event.title}
         </h3>
-        <div className="title-shadow mt-2.5 space-y-1.5 text-sm">
-          <p className="text-cloud/76 inline-flex items-center gap-2">
-            <PinIcon />
-            {event.category} Live Stage
-          </p>
-          <p className="text-cloud/62 inline-flex items-center gap-2">
-            <ClockIcon />
-            {event.time}
-          </p>
+        <div className="title-shadow mt-2 space-y-1 text-sm">
+          <div className="hidden sm:flex sm:flex-col sm:gap-1">
+            <p className="text-cloud/70 inline-flex items-center gap-2 sm:text-sm">
+              <span className="inline-flex items-center">
+                <PinIcon />
+              </span>
+              <span>{event.location}</span>
+            </p>
+            <p className="text-cloud/55 inline-flex items-center gap-2">
+              <ClockIcon />
+              {event.time}
+            </p>
+          </div>
+          <p className="text-cloud/70 sm:hidden">{event.category} · {event.time}</p>
         </div>
         <div className="mt-2.5 flex items-center gap-2">
-          <button
-            type="button"
-            className="border-white/20 inline-flex h-9 w-9 items-center justify-center rounded-full border bg-midnight/50 text-cloud/85 opacity-95 backdrop-blur-md transition hover:bg-midnight/65 hover:text-cloud"
-            onClick={handleShare}
-            aria-label="Share event"
-          >
-            <ShareIcon />
-          </button>
           <div className="relative">
             <button
               type="button"
-              className={`relative inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold opacity-90 backdrop-blur-md transition hover:opacity-100 ${
+              className={`relative inline-flex h-9 w-9 items-center justify-center rounded-full border text-xs font-semibold opacity-90 backdrop-blur-md transition hover:opacity-100 ${
                 liked
                   ? 'border-coral bg-coral text-white'
                   : 'border-white/20 bg-midnight/50 text-cloud/85 hover:bg-midnight/65 hover:text-cloud'
@@ -168,7 +166,6 @@ export default function EventCard({
               aria-label={liked ? 'Remove from saved events' : 'Save event'}
             >
               <HeartIcon />
-              {liked ? 'Saved' : 'Add'}
             </button>
 
             {showLikePulse ? (

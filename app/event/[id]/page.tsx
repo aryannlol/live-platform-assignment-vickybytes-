@@ -89,6 +89,17 @@ export default function EventPage({ params }: EventPageProps) {
               <h2 className="font-body text-xl font-semibold text-cloud">About this event</h2>
               <p className="mt-2 leading-relaxed text-cloud/80">{event.description}</p>
 
+              <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-cloud/70">
+                <span className="inline-flex items-center gap-2">
+                  <span className="text-cloud/60">Location:</span>
+                  <span className="font-semibold text-cloud">{event.location}</span>
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <span className="text-cloud/60">Category:</span>
+                  <span className="font-semibold text-cloud">{event.category}</span>
+                </span>
+              </div>
+
               <div className="mt-4 border-t border-seafoam/20 pt-4">
                 <p className="text-xs font-semibold uppercase tracking-[0.09em] text-seafoam">Host and speakers</p>
                 <div className="mt-2 flex flex-wrap gap-2">
