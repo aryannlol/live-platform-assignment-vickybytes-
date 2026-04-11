@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import type { CSSProperties, MouseEvent } from 'react';
 import { useEffect, useState } from 'react';
@@ -87,12 +88,16 @@ export default function EventCard({
       }`}
       style={{ animationDelay: `${delayMs}ms` }}
     >
-      <img
-        src={event.image}
-        alt={event.title}
-        className="h-full w-full object-cover brightness-[0.85] contrast-[1.08] saturate-[1.08] transition duration-700 group-hover:scale-105"
-        loading="lazy"
-      />
+      <div className="absolute inset-0">
+        <Image
+          src={event.image}
+          alt={event.title}
+          fill
+          sizes="(min-width: 768px) 285px, (min-width: 640px) 255px, 235px"
+          className="rounded-[28px] object-cover brightness-[0.88] contrast-[1.08] saturate-[1.06] transition duration-700 group-hover:scale-105"
+        />
+      </div>
+      <div className="pointer-events-none absolute inset-0 rounded-[28px] ring-1 ring-white/10" />
       <div className="bg-black/28 group-hover:bg-black/38 absolute inset-0 backdrop-blur-[1px] transition duration-300" />
 
       <div className="absolute left-4 top-4 rounded-2xl border border-white/20 bg-midnight/55 px-3 py-2 text-center text-cloud backdrop-blur-md">

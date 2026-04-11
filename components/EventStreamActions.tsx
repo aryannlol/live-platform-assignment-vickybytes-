@@ -13,6 +13,7 @@ export default function EventStreamActions({ eventId }: EventStreamActionsProps)
   const [showConfetti, setShowConfetti] = useState(false);
   const [showHearts, setShowHearts] = useState(false);
   const [showLikePulse, setShowLikePulse] = useState(false);
+  const [shared, setShared] = useState(false);
 
   useEffect(() => {
     try {
@@ -85,19 +86,38 @@ export default function EventStreamActions({ eventId }: EventStreamActionsProps)
     });
   };
 
+  const handleShare = async () => {
+    try {
+      const eventUrl = `${window.location.origin}/event/${eventId}`;
+      if (typeof navigator !== 'undefined' && navigator.share) {
+        await navigator.share({
+          title: 'Live event',
+          text: 'Check this live event',
+          url: eventUrl
+        });
+      } else if (typeof navigator !== 'undefined' && navigator.clipboard) {
+        await navigator.clipboard.writeText(eventUrl);
+      }
+      setShared(true);
+      window.setTimeout(() => setShared(false), 1500);
+    } catch {
+      setShared(false);
+    }
+  };
+
   return (
     <div className="relative mt-4 flex flex-wrap items-center gap-2">
       <div className="relative">
         <button
           type="button"
-          className={`relative inline-flex rounded-full border px-4 py-2 text-sm font-semibold transition ${
+          className={`relative inline-flex items-center justify-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition ${
             liked
               ? 'border-coral bg-coral text-white shadow-[0_8px_24px_rgba(239,68,68,0.35)]'
               : 'border-white/20 bg-white/5 text-cloud/85 hover:border-white/35 hover:bg-white/10'
           }`}
           onClick={toggleLike}
         >
-          <span className="mr-1.5 inline-flex">
+          <span className="inline-flex">
             <HeartIcon />
           </span>
           {liked ? 'Liked' : 'Like'}
@@ -140,14 +160,14 @@ export default function EventStreamActions({ eventId }: EventStreamActionsProps)
 
       <button
         type="button"
-        className={`inline-flex rounded-full border px-4 py-2 text-sm font-semibold transition ${
+        className={`inline-flex items-center justify-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition ${
           watchLater
             ? 'border-seafoam bg-seafoam text-cloud shadow-[0_8px_24px_rgba(16,185,129,0.28)]'
             : 'border-white/20 bg-white/5 text-cloud/85 hover:border-white/35 hover:bg-white/10'
         }`}
         onClick={toggleWatchLater}
       >
-        <span className="mr-1.5 inline-flex">
+        <span className="inline-flex">
           <BookmarkIcon />
         </span>
         {watchLater ? 'Saved for Later' : 'Watch Later'}
@@ -155,8 +175,12 @@ export default function EventStreamActions({ eventId }: EventStreamActionsProps)
 
       <button
         type="button"
-        className="inline-flex rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm font-medium text-cloud/85 transition hover:border-white/35 hover:bg-white/10"
+        className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm font-medium text-cloud/85 transition hover:border-white/35 hover:bg-white/10"
+        onClick={handleShare}
       >
+        <span className="inline-flex">
+          <ShareIcon />
+        </span>
         Share
       </button>
 
@@ -188,13 +212,19 @@ export default function EventStreamActions({ eventId }: EventStreamActionsProps)
         </div>
       ) : null}
 
+      {shared ? (
+        <div className="absolute -bottom-8 left-0 rounded-full bg-seafoam px-3 py-1 text-xs font-semibold text-midnight">
+          Link copied
+        </div>
+      ) : null}
+
     </div>
   );
 }
 
 function HeartIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
       <path d="M12.001 21 10.55 19.7C5.4 15.12 2 12.09 2 8.37 2 5.34 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09A5.93 5.93 0 0 1 16.5 3C19.58 3 22 5.34 22 8.37c0 3.72-3.4 6.75-8.55 11.34L12 21Z" />
     </svg>
   );
@@ -202,8 +232,19 @@ function HeartIcon() {
 
 function BookmarkIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
       <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z" />
+    </svg>
+  );
+}
+
+function ShareIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5" aria-hidden="true">
+      <circle cx="18" cy="5" r="3" />
+      <circle cx="6" cy="12" r="3" />
+      <circle cx="18" cy="19" r="3" />
+      <path d="M8.59 13.51 15.42 17.49M15.41 6.51 8.59 10.49" />
     </svg>
   );
 }

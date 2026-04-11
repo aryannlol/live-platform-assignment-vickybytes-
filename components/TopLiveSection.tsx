@@ -165,8 +165,8 @@ export default function TopLiveSection({ items, watchLaterIds, onToggleWatchLate
       </article>
 
       <aside className="border-white/12 flex min-w-0 h-[360px] flex-col rounded-[24px] border bg-[#121212]/75 p-3 sm:h-[400px] sm:p-4 lg:h-[420px] lg:rounded-[28px] lg:p-5">
-        <p className="mb-2.5 shrink-0 text-center font-heading text-[20px] leading-[0.98] tracking-[0.01em] text-cloud sm:text-[24px] lg:text-[27px]">
-          Happening Right Now
+        <p className="mb-2.5 shrink-0 text-center font-heading text-[25px] leading-[0.98] tracking-[0.01em] text-cloud sm:text-[24px] lg:text-[27px]">
+          Events Happening Right Now
         </p>
         <div className="no-scrollbar min-h-0 flex-1 space-y-2.5 overflow-x-hidden overflow-y-auto pr-0.5">
           {sideItems.map(({ event, status }, index) => {

@@ -86,7 +86,7 @@ export default function EventPage({ params }: EventPageProps) {
             <div className="article-sheen pointer-events-none absolute inset-x-0 top-0 h-px" />
 
             <div className="relative z-[1]">
-              <h2 className="font-body text-lg font-semibold text-cloud">About this event</h2>
+              <h2 className="font-body text-xl font-semibold text-cloud">About this event</h2>
               <p className="mt-2 leading-relaxed text-cloud/80">{event.description}</p>
 
               <div className="mt-4 border-t border-seafoam/20 pt-4">

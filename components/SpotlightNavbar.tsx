@@ -122,7 +122,7 @@ export default function SpotlightNavbar({ items, activeValue, onChange, classNam
                     onChange(item.value);
                   }}
                   className={cn(
-                    'inline-flex h-8 min-w-[72px] items-center justify-center whitespace-nowrap rounded-full px-3 text-xs font-semibold transition-all sm:text-sm',
+                    'inline-flex h-8 min-w-[72px] items-center justify-center whitespace-nowrap rounded-full px-3 text-sm font-semibold transition-all sm:text-base',
                     isActive ? 'text-white' : 'text-white/60 hover:text-white'
                   )}
                 >

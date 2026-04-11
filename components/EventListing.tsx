@@ -148,7 +148,7 @@ export default function EventListing({ items, watchLaterIds, onToggleWatchLater 
   return (
     <div className="space-y-7">
       <div className="space-y-4">
-        <p className="inline-flex items-center gap-2 font-body text-xs font-semibold uppercase tracking-[0.09em] text-seafoam">
+        <p className="inline-flex items-center gap-2 font-body text-sm font-semibold uppercase tracking-[0.09em] text-seafoam">
           <TuneIcon />
           Filter Bar
         </p>
@@ -243,7 +243,7 @@ export default function EventListing({ items, watchLaterIds, onToggleWatchLater 
                 className="no-scrollbar max-w-full overscroll-x-contain flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2"
               >
                 {row.items.map((event, index) => (
-                  <div key={`${row.id}-${event.id}`} className="w-[220px] shrink-0 snap-start sm:w-[235px] md:w-[245px]">
+                  <div key={`${row.id}-${event.id}`} className="w-[235px] shrink-0 snap-start sm:w-[255px] md:w-[285px]">
                     <EventCard
                       event={event}
                       delayMs={24 * (index % 8)}
