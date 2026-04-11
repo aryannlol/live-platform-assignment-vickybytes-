@@ -93,7 +93,7 @@ export default function EventCard({
           src={event.image}
           alt={event.title}
           fill
-          sizes="(min-width: 768px) 285px, (min-width: 640px) 255px, 235px"
+          sizes="(min-width: 768px) 285px, (min-width: 640px) 255px, 210px"
           className="rounded-[28px] object-cover brightness-[0.88] contrast-[1.08] saturate-[1.06] transition duration-700 group-hover:scale-105"
         />
       </div>
