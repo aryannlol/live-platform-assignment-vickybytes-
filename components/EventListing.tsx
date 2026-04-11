@@ -133,7 +133,7 @@ export default function EventListing({ items, watchLaterIds, onToggleWatchLater 
           {Array.from({ length: 3 }).map((_, rowIdx) => (
             <div key={rowIdx} className="space-y-3">
               <div className="h-4 w-28 rounded bg-white/10" />
-              <div className="no-scrollbar flex gap-4 overflow-x-auto overflow-y-hidden pb-1 touch-pan-x">
+              <div className="no-scrollbar flex gap-4 overflow-x-auto overflow-y-hidden pb-1">
                 {Array.from({ length: 4 }).map((__, idx) => (
                   <div key={idx} className="shimmer h-[280px] w-[220px] shrink-0 rounded-[28px] bg-white/10" />
                 ))}
@@ -240,7 +240,7 @@ export default function EventListing({ items, watchLaterIds, onToggleWatchLater 
                 ref={(el) => {
                   rowScrollRefs.current[row.id] = el;
                 }}
-                className="no-scrollbar max-w-full overscroll-x-contain flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden pb-2 px-1 sm:px-0 scroll-px-4 touch-pan-x"
+                className="no-scrollbar max-w-full overscroll-x-contain flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden pb-2 px-1 sm:px-0 scroll-px-4"
               >
                 {row.items.map((event, index) => (
                   <div key={`${row.id}-${event.id}`} className="w-[210px] shrink-0 snap-start sm:w-[255px] md:w-[285px]">
